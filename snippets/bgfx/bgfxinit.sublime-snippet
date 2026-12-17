@@ -1,0 +1,37 @@
+<snippet>
+    <content><![CDATA[bgfx::Init ${1:init};
+$1.type = bgfx::RendererType::${2:Count};
+$1.reset = ${3:BGFX_RESET_VSYNC};
+#if defined(GLFW_EXPOSE_NATIVE_WIN32)
+$1.swapChain.nwh = glfwGetWin32Window(${4:window});
+#elif defined(GLFW_EXPOSE_NATIVE_COCOA)
+$1.swapChain.nwh = glfwGetCocoaWindow($4);
+#else
+#if defined(GLFW_EXPOSE_NATIVE_WAYLAND)
+if (glfwGetPlatform() == GLFW_PLATFORM_WAYLAND) {
+	$1.platformData.type = bgfx::NativeWindowHandleType::Wayland;
+	$1.swapChain.ndt = glfwGetWaylandDisplay();
+	$1.swapChain.nwh = glfwGetWaylandWindow($4);
+}
+#endif
+#if defined(GLFW_EXPOSE_NATIVE_X11)
+if (glfwGetPlatform() == GLFW_PLATFORM_X11) {
+	$1.swapChain.ndt = glfwGetX11Display();
+	$1.swapChain.nwh = reinterpret_cast<void*>(glfwGetX11Window($4));
+}
+#endif
+#endif
+int width, height;
+glfwGetFramebufferSize($4, &width, &height);
+$1.swapChain.width = width > 0 ? width : 1;
+$1.swapChain.height = height > 0 ? height : 1;
+if (!$1.swapChain.nwh || !bgfx::init($1)) {
+	glfwDestroyWindow($4);
+	glfwTerminate();
+	return 1;
+}
+$0]]></content>
+    <tabTrigger>bgfxinit</tabTrigger>
+    <scope>source.c++ - comment - string</scope>
+    <description>bgfx: initialize a native GLFW swap chain in main</description>
+</snippet>

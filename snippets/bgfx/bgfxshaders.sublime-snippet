@@ -1,0 +1,13 @@
+<snippet>
+    <content><![CDATA[#include "triangle_shaders.hpp"
+
+static const bgfx::EmbeddedShader ${1:shaders}[] = {
+	BGFX_EMBEDDED_SHADER(${2:vs_cubes}),
+	BGFX_EMBEDDED_SHADER(${3:fs_cubes}),
+	BGFX_EMBEDDED_SHADER_END()
+};
+$0]]></content>
+    <tabTrigger>bgfxshaders</tabTrigger>
+    <scope>source.c++ - comment - string</scope>
+    <description>bgfx: Diaspar embedded shaders at file scope</description>
+</snippet>

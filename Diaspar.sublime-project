@@ -1,0 +1,25 @@
+{
+    "settings": {
+        "diaspar_build_shortcuts": true
+    },
+    "folders": [
+        {
+            "path": ".",
+            "folder_exclude_patterns": ["build"],
+            "file_exclude_patterns": ["*.sublime-workspace"]
+        }
+    ],
+    "build_systems": [
+        {
+            "name": "Install or Update Diaspar Tools",
+            "working_dir": "$project_path",
+            "windows": {
+                "path": "%ProgramFiles%\\CMake\\bin;$PATH"
+            },
+            "osx": {
+                "path": "/opt/homebrew/bin:/usr/local/bin:$PATH"
+            },
+            "cmd": ["cmake", "-DPACKAGES=$packages", "-P", "cmake/install-sublime.cmake"]
+        }
+    ]
+}

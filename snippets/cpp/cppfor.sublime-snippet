@@ -1,0 +1,8 @@
+<snippet>
+    <content><![CDATA[for (${1:const auto&} ${2:item} : ${3:items}) {
+	$0
+}]]></content>
+    <tabTrigger>cppfor</tabTrigger>
+    <scope>source.c++ - comment - string</scope>
+    <description>C++: range-based loop</description>
+</snippet>

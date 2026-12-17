@@ -1,0 +1,8 @@
+<snippet>
+    <content><![CDATA[${1:void} ${2:update}(${3:float deltaTime}) {
+	$0
+}]]></content>
+    <tabTrigger>cppfn</tabTrigger>
+    <scope>source.c++ - comment - string</scope>
+    <description>C++: function definition</description>
+</snippet>

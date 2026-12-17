@@ -1,0 +1,12 @@
+<snippet>
+    <content><![CDATA[#pragma once
+
+namespace ${1:diaspar} {
+
+$0
+
+} // namespace $1]]></content>
+    <tabTrigger>cppheader</tabTrigger>
+    <scope>source.c++ - comment - string</scope>
+    <description>C++: header with namespace</description>
+</snippet>

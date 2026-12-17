@@ -1,0 +1,8 @@
+<snippet>
+    <content><![CDATA[bgfx::shutdown();
+glfwDestroyWindow(${1:window});
+glfwTerminate();$0]]></content>
+    <tabTrigger>bgfxshutdown</tabTrigger>
+    <scope>source.c++ - comment - string</scope>
+    <description>bgfx: shut down renderer and GLFW</description>
+</snippet>

@@ -1,0 +1,24 @@
+<snippet>
+    <content><![CDATA[while (!glfwWindowShouldClose(${1:window})) {
+	glfwPollEvents();
+	if (glfwGetKey($1, GLFW_KEY_ESCAPE) == GLFW_PRESS) break;
+	int fbWidth, fbHeight;
+	glfwGetFramebufferSize($1, &fbWidth, &fbHeight);
+	if (fbWidth <= 0 || fbHeight <= 0) {
+		glfwWaitEvents();
+		continue;
+	}
+	auto& swapChain = ${2:init}.swapChain;
+	if (swapChain.width != std::uint32_t(fbWidth) || swapChain.height != std::uint32_t(fbHeight)) {
+		swapChain.width = fbWidth;
+		swapChain.height = fbHeight;
+		bgfx::reset($2.reset, &swapChain);
+	}
+	bgfx::touch(${3:0});
+	$0
+	bgfx::frame();
+}]]></content>
+    <tabTrigger>bgfxloop</tabTrigger>
+    <scope>source.c++ - comment - string</scope>
+    <description>bgfx: GLFW render loop with resize and minimize handling</description>
+</snippet>

@@ -1,0 +1,8 @@
+<snippet>
+    <content><![CDATA[const auto ${1:ibh} = bgfx::createIndexBuffer(
+	bgfx::copy(std::data(${2:indices}), std::size($2) * sizeof($2[0])),
+	sizeof($2[0]) == 4 ? BGFX_BUFFER_INDEX32 : BGFX_BUFFER_NONE);$0]]></content>
+    <tabTrigger>bgfxib</tabTrigger>
+    <scope>source.c++ - comment - string</scope>
+    <description>bgfx: 16-bit or 32-bit index buffer</description>
+</snippet>

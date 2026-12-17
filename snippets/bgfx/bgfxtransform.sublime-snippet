@@ -1,0 +1,8 @@
+<snippet>
+    <content><![CDATA[glm::mat4 ${1:model}(1.0f);
+$0
+bgfx::setTransform(glm::value_ptr($1));]]></content>
+    <tabTrigger>bgfxtransform</tabTrigger>
+    <scope>source.c++ - comment - string</scope>
+    <description>bgfx: GLM model transform</description>
+</snippet>

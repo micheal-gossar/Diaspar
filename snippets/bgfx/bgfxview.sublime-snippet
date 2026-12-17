@@ -1,0 +1,8 @@
+<snippet>
+    <content><![CDATA[bgfx::setViewClear(${1:0}, BGFX_CLEAR_COLOR | BGFX_CLEAR_DEPTH, ${2:0x0a0f1cff}, 1.0f, 0);
+bgfx::setViewRect($1, 0, 0, bgfx::BackbufferRatio::Equal);
+$0]]></content>
+    <tabTrigger>bgfxview</tabTrigger>
+    <scope>source.c++ - comment - string</scope>
+    <description>bgfx: full-window view and RGBA clear color</description>
+</snippet>

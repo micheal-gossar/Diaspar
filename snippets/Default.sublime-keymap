@@ -1,0 +1,14 @@
+[
+    {
+        "keys": ["f5"],
+        "command": "build",
+        "args": { "build_system": "Packages/User/Diaspar/Diaspar (GCC).sublime-build", "variant": "Build and Run (Debug)" },
+        "context": [{ "key": "diaspar_build_shortcuts" }]
+    },
+    {
+        "keys": ["ctrl+shift+b"],
+        "command": "build",
+        "args": { "build_system": "Packages/User/Diaspar/Diaspar (GCC).sublime-build", "variant": "Build (Debug)" },
+        "context": [{ "key": "diaspar_build_shortcuts" }]
+    }
+]

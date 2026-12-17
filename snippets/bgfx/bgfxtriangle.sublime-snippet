@@ -1,0 +1,11 @@
+<snippet>
+    <content><![CDATA[const ${1:Vertex} ${2:vertices}[] = {
+	{-0.72f, -0.58f, 0.0f,  40, 205, 255, 255},
+	{ 0.72f, -0.58f, 0.0f, 150,  75, 255, 255},
+	{ 0.00f,  0.67f, 0.0f, 255, 165,  88, 255},
+};
+const std::uint16_t ${3:indices}[] = {0, 1, 2};$0]]></content>
+    <tabTrigger>bgfxtriangle</tabTrigger>
+    <scope>source.c++ - comment - string</scope>
+    <description>bgfx: triangle vertices and indices for bgfxlayout</description>
+</snippet>

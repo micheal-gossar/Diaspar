@@ -1,0 +1,8 @@
+<snippet>
+    <content><![CDATA[bgfx::setVertexBuffer(0, ${1:vbh});
+bgfx::setState(${2:BGFX_STATE_WRITE_RGB | BGFX_STATE_WRITE_A});
+bgfx::submit(${3:0}, ${4:program});$0]]></content>
+    <tabTrigger>bgfxdraw</tabTrigger>
+    <scope>source.c++ - comment - string</scope>
+    <description>bgfx: submit a vertex buffer</description>
+</snippet>

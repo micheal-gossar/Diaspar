@@ -1,0 +1,8 @@
+<snippet>
+    <content><![CDATA[const auto ${1:vbh} = bgfx::createVertexBuffer(
+	bgfx::copy(std::data(${2:vertices}), std::size($2) * sizeof($2[0])),
+	${3:layout});$0]]></content>
+    <tabTrigger>bgfxvb</tabTrigger>
+    <scope>source.c++ - comment - string</scope>
+    <description>bgfx: static vertex buffer from an array or vector</description>
+</snippet>

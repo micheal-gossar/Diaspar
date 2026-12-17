@@ -1,0 +1,18 @@
+# The bgfx distribution includes compiled position/color shaders for each
+# backend. Embed them so the sample runs without shaderc or a runtime asset path.
+set(shader_header "#pragma once\n#include <cstdint>\n")
+foreach(profile dxbc dxil glsl essl spirv metal wgsl)
+    set(suffix ${profile})
+    if(profile STREQUAL "spirv")
+        set(suffix spv)
+    elseif(profile STREQUAL "metal")
+        set(suffix mtl)
+    endif()
+    foreach(shader vs_cubes fs_cubes)
+        file(READ "${bgfx_SOURCE_DIR}/examples/runtime/shaders/${profile}/${shader}.bin" data HEX)
+        string(REGEX REPLACE "(..)" "0x\\1," data "${data}")
+        string(APPEND shader_header "constexpr std::uint8_t ${shader}_${suffix}[] = {${data}};\n")
+    endforeach()
+endforeach()
+file(CONFIGURE OUTPUT "generated/triangle_shaders.hpp" CONTENT "${shader_header}" @ONLY)
+target_include_directories(Diaspar PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/generated")

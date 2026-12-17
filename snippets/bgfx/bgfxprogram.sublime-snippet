@@ -1,0 +1,9 @@
+<snippet>
+    <content><![CDATA[const auto ${1:program} = bgfx::createProgram(
+	bgfx::createEmbeddedShader(${2:shaders}, bgfx::getRendererType(), "${3:vs_cubes}"),
+	bgfx::createEmbeddedShader($2, bgfx::getRendererType(), "${4:fs_cubes}"),
+	true);$0]]></content>
+    <tabTrigger>bgfxprogram</tabTrigger>
+    <scope>source.c++ - comment - string</scope>
+    <description>bgfx: program from embedded vertex and fragment shaders</description>
+</snippet>

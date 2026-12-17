@@ -1,0 +1,9 @@
+<snippet>
+    <content><![CDATA[bgfx::setVertexBuffer(0, ${1:vbh});
+bgfx::setIndexBuffer(${2:ibh});
+bgfx::setState(${3:BGFX_STATE_DEFAULT});
+bgfx::submit(${4:0}, ${5:program});$0]]></content>
+    <tabTrigger>bgfxindexed</tabTrigger>
+    <scope>source.c++ - comment - string</scope>
+    <description>bgfx: submit an indexed draw</description>
+</snippet>

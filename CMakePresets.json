@@ -1,0 +1,19 @@
+{
+    "version": 5,
+    "configurePresets": [
+        {
+            "name": "gcc",
+            "generator": "Ninja Multi-Config",
+            "binaryDir": "${sourceDir}/build",
+            "toolchainFile": "${sourceDir}/cmake/gcc.cmake",
+            "cacheVariables": {
+                "CMAKE_CONFIGURATION_TYPES": "Debug;Release",
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+            }
+        }
+    ],
+    "buildPresets": [
+        { "name": "debug", "configurePreset": "gcc", "configuration": "Debug" },
+        { "name": "release", "configurePreset": "gcc", "configuration": "Release" }
+    ]
+}

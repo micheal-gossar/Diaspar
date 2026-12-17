@@ -1,0 +1,32 @@
+{
+    "keyfiles": ["Diaspar.sublime-project"],
+    "working_dir": "$folder",
+    "file_regex": "^(.+?):([0-9]+):([0-9]+): (.*)$",
+    "windows": { "path": "%ProgramFiles%\\CMake\\bin;$PATH" },
+    "osx": { "path": "/opt/homebrew/bin:/usr/local/bin:$PATH" },
+    "shell_cmd": "cmake --preset gcc && cmake --build --preset debug",
+    "variants": [
+        { "name": "Build (Debug)" },
+        {
+            "name": "Build and Run (Debug)",
+            "shell_cmd": "cmake --preset gcc && cmake --build --preset debug --target run"
+        },
+        {
+            "name": "Build (Release)",
+            "shell_cmd": "cmake --preset gcc && cmake --build --preset release"
+        },
+        {
+            "name": "Build and Run (Release)",
+            "shell_cmd": "cmake --preset gcc && cmake --build --preset release --target run"
+        },
+        {
+            "name": "Clean",
+            "shell_cmd": "cmake --build --preset debug --target clean && cmake --build --preset release --target clean"
+        },
+        {
+            "name": "Install or Update Diaspar Tools",
+            "shell_cmd": null,
+            "cmd": ["cmake", "-DPACKAGES=$packages", "-P", "cmake/install-sublime.cmake"]
+        }
+    ]
+}

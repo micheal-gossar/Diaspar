@@ -1,0 +1,10 @@
+<snippet>
+    <content><![CDATA[struct ${1:WindowInfo} {
+	${2:int width = 1600;}
+	${3:int height = 900;}
+	$0
+};]]></content>
+    <tabTrigger>cppstruct</tabTrigger>
+    <scope>source.c++ - comment - string</scope>
+    <description>C++: struct with initialized members</description>
+</snippet>

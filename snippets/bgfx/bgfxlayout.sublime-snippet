@@ -1,0 +1,15 @@
+<snippet>
+    <content><![CDATA[struct ${1:Vertex} {
+	float x, y, z;
+	std::uint8_t r, g, b, a;
+};
+bgfx::VertexLayout ${2:layout};
+$2.begin()
+	.add(bgfx::Attrib::Position, 3, bgfx::AttribType::Float)
+	.add(bgfx::Attrib::Color0, 4, bgfx::AttribType::Uint8, true)
+	.end();
+$0]]></content>
+    <tabTrigger>bgfxlayout</tabTrigger>
+    <scope>source.c++ - comment - string</scope>
+    <description>bgfx: position and RGBA vertex layout</description>
+</snippet>

@@ -1,0 +1,15 @@
+<snippet>
+    <content><![CDATA[class ${1:Renderer} {
+public:
+	$1() = default;
+	~$1() = default;
+
+	${2:void draw();}
+
+private:
+	$0
+};]]></content>
+    <tabTrigger>cppclass</tabTrigger>
+    <scope>source.c++ - comment - string</scope>
+    <description>C++: class with constructor and destructor</description>
+</snippet>

@@ -1,0 +1,10 @@
+<snippet>
+    <content><![CDATA[enum class ${1:State} {
+	${2:Idle},
+	${3:Running},
+	$0
+};]]></content>
+    <tabTrigger>cppenum</tabTrigger>
+    <scope>source.c++ - comment - string</scope>
+    <description>C++: scoped enum</description>
+</snippet>

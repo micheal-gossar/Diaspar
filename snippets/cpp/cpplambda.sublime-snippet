@@ -1,0 +1,8 @@
+<snippet>
+    <content><![CDATA[auto ${1:callback} = [${2:&}](${3:int value}) {
+	$0
+};]]></content>
+    <tabTrigger>cpplambda</tabTrigger>
+    <scope>source.c++ - comment - string</scope>
+    <description>C++: named lambda</description>
+</snippet>

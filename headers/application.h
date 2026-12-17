@@ -6,7 +6,8 @@ public:
 	Application();
 	~Application();
 public:
-	
+	LogSuccess startWindow();
+
 };
 
 #endif
